@@ -10,6 +10,10 @@ from routers.auth import router as auth_router
 from routers.admin import router as admin_router
 from routers.resume import router as resume_router
 from routers.interview import router as interview_router
+from sqlalchemy import text
+from database import get_db
+from sqlalchemy.orm import Session
+from fastapi import Depends
 from routers.violation import router as violation_router
 from fastapi.middleware.cors import CORSMiddleware
 from config import settings
@@ -30,3 +34,7 @@ Base.metadata.create_all(bind=engine)
 @app.get("/")
 async def root():
     return {"message": "Welcome to the AI Interviewer API!"}
+@app.get("/db-test")
+def db_test(db: Session = Depends(get_db)):
+    result = db.execute(text("SELECT NOW()"))
+    return {"database_time": str(result.scalar())}
