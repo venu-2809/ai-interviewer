@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from models.resume import Resume
 from utils.resume_parser import ResumeParser
 from services.resume_context_builder import ResumeContextBuilder
-UPLOAD_FOLDER = "uploads/resumes"
+UPLOAD_FOLDER = os.path.join("uploads", "resumes")
 
 class ResumeService:
     @staticmethod
