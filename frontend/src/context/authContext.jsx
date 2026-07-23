@@ -1,7 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import authService from "../services/authService";
 import {getToken,setToken,removeToken} from "../utils/token";
-
 const AuthContext = createContext();
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
