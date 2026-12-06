@@ -95,7 +95,7 @@ function Login() {
                             </div>
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">
-                                    SHNOOR
+                                    Personal Project
                                 </p>
                                 <p className="font-bold text-slate-900">AI Interview</p>
                             </div>
